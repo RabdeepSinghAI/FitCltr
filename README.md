@@ -132,7 +132,7 @@ Fitcltr is part of **CLTR** — a culture-driven ecosystem of lifestyle apps and
 
 Fitcltr is currently a solo project in its early design phase. If you're a designer, iOS developer, or just someone passionate about fit culture and want to collaborate, feel free to reach out.
 
-📧 rrabdeep@nyit.edu  
+📧 rabdeepsingh06@gmail.com
 🔗 [linkedin.com/in/rabdeep-singh-1666b4270](https://linkedin.com/in/rabdeep-singh-1666b4270)
 
 ---
