@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ClothingCategory {
+  TOP
+  BOTTOM
+  SHOES
+  OUTERWEAR
+  ACCESSORY
+}
+
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  closetItems  ClothingItem[]
+  outfits      Outfit[]
+}
+
+model ClothingItem {
+  id               String           @id @default(uuid())
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           String
+  imageUrl         String
+  category         ClothingCategory
+  color            String?
+  occasion         String?
+  isGymItem        Boolean          @default(false)
+  performanceTags  String[]         @default([])
+  aiLabels         String[]         @default([])
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  outfitItems      OutfitItem[]
+
+  @@index([userId])
+}
+
+model Outfit {
+  id        String       @id @default(uuid())
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  name      String
+  occasion  String?
+  rating    Int?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  items     OutfitItem[]
+
+  @@index([userId])
+}
+
+model OutfitItem {
+  id             String       @id @default(uuid())
+  outfit         Outfit       @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  outfitId       String
+  clothingItem   ClothingItem @relation(fields: [clothingItemId], references: [id], onDelete: Cascade)
+  clothingItemId String
+
+  @@unique([outfitId, clothingItemId])
+}
